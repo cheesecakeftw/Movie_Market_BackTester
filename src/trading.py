@@ -190,7 +190,7 @@ def drawProfit(waited, early, movies):
 def run():
     """
     pre: none
-    post: picks margin with first half of movies, tests it on second half
+    post: picks margin with first half of movies and then tests it on second half
           and saves chart
     """
     trades = analyze.getTrades()
