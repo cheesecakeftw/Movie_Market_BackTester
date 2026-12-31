@@ -47,36 +47,35 @@ A t-stat above 2 means the change probably isn't just based on chance and there'
 
 ![Trading results](images/trading_table.png)
 
-Note: the number of movies is less than 51 in the graph because we only count the movies where at least one of our orders went through.
+Note: the number of movies is less than 51 in the graph because we only count the movies where at least one of the orders went through.
 
 ### How the trading strategy works
 
 1. Firstly, wait an hour after the reviews come out.
-2. Then for every minute for the rest of the day, we offer to buy 13 cents below the current price and sell 13 cents
+2. Then for every minute for the rest of the day, offer to buy 13 cents below the current price and sell 13 cents
    above it. All contracts priced under 5 cents or over 95 cents are skipped since they are pretty much decided.
-3. We never hold more than 1 contract in a market.
+3. At no point is more than 1 contract held in a market.
 4. We hold whatever is left until the final score comes ou and the contract pays out.
 
 The data suggested 13 cents because it was the margin that made the most money on the first 50 movies.
 
 ### Why wait?
 
-We notice that:
+It was pretty noticeable that:
 - Trading in the first hour loses money as other traders may have already read the reviews, allowing them to take advantage of our price.
 - Waiting an hour makes money as prices have mostly stabalized by then. If someone accepts our offer which is 13
-  cents worse for them than the current price it is likely because they want to trade immediately  and not because
+  cents worse for them than the current price it is probably because they want to trade immediately and not because
   they have new information.
 
 ### Limitations
 
-- This is only a simulation. It trades 1 contract at a time and made around $16 in total on the test movies.
+- This is just a simulation and it trades 1 contract at a time and made around $16 in total on the test movies.
 - Some orders are missed because an order only counts if someone trades beyond our price.
 - The margin matters a lot because 9 cents did nearly as well as 13 on the first 50 movies but only made 1.6 cents per order on the next 51.
 
-It's also important to note that the review times come from the first Wikipedia edit that shows a score, so some of them could be slightly different (possibly becaue of rounding too).
+Note: It's also important to note that the review times come from the first Wikipedia edit that shows a score, so some of them could be slightly different (possibly becaue of rounding too).
 ## Tests
 
-The tests check the price grid, the half time and when orders go through using small examples where we self calculated
-the answers.
+The tests check the price grid, the half time and when orders go through using small examples where the answers are self calculated.
 
 ([Back to top](#kalshi-movie-markets-and-a-trading-strategy))
